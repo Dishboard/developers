@@ -1,0 +1,23 @@
+overwrite: true
+schema:
+  - http://localhost:4001/graphql:
+      headers:
+        client-version: 1.0.0
+generates:
+  src/gql/types.tsx:
+    plugins:
+      - 'typescript'
+      - 'fragment-matcher'
+    config:
+      apolloClientVersion: 3
+      avoidOptionals: true
+      namingConvention:
+        enumValues: keep
+  src/gql/generated/possible-types.ts:
+    plugins:
+      - fragment-matcher
+  src/gql/graphql.schema.json:
+    plugins:
+      - 'introspection'
+    config:
+      apolloClientVersion: 3

@@ -1,4 +1,5 @@
 import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
+import { validateOrReject } from 'class-validator';
 import {
     CreateDateColumn,
     DeleteDateColumn,
@@ -28,6 +29,7 @@ export abstract class EntityWithMeta {
     @Field(() => Int)
     @VersionColumn()
     public version!: number;
+    
 }
 
 export const omittedEntityMetaColumns: (keyof EntityWithMeta)[] = [
