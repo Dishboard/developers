@@ -27,6 +27,21 @@
                 "command": "yarn nest start --debug 0.0.0.0 --watch"
             }
         },
+        "test": {
+            "executor": "nx:run-commands",
+            "options": {
+                "cwd": "packages/server",
+                "command": "jest"
+            },
+            "configurations": {
+                "watch": {
+                    "command": "jest --watch"
+                },
+                "coverage": {
+                    "command": "jest --coverage"
+                }
+            }
+        },
         "db-create": {
             "executor": "nx:run-commands",
             "options": {

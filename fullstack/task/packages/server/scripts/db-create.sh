@@ -10,8 +10,12 @@ docker run \
     -d postgres
 
 echo "Waiting for the database to start..."
-sleep 3
+sleep 5
 
 echo "Creating the database..."
 echo "CREATE DATABASE dev;" | docker exec -i dishboard-dev-task-db psql -U postgres
+
+echo "Enabling UUID extension..."
+echo "CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\";" | docker exec -i dishboard-dev-task-db psql -U postgres -d dev
+
 echo "\l" | docker exec -i dishboard-dev-task-db psql -U postgres
