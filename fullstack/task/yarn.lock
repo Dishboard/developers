@@ -1419,6 +1419,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@nestjs/axios@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "@nestjs/axios@npm:4.0.0"
+  peerDependencies:
+    "@nestjs/common": ^10.0.0 || ^11.0.0
+    axios: ^1.3.1
+    rxjs: ^7.0.0
+  checksum: ab05bc772a7ad45e3ea79ea3acd04e6971d17495387d543b3e17355d0f4164982c20ed830eab48e8c7373546259b50ff770708c176832716f4fd126142d18ca7
+  languageName: node
+  linkType: hard
+
 "@nestjs/cli@npm:9.0.0":
   version: 9.0.0
   resolution: "@nestjs/cli@npm:9.0.0"
@@ -9943,6 +9954,7 @@ __metadata:
     "@dishboard/eslint-config": 1.0.0
     "@dishboard/jest-config": 1.0.0
     "@nestjs/apollo": 10.1.3
+    "@nestjs/axios": ^4.0.0
     "@nestjs/cli": 9.0.0
     "@nestjs/common": 9.3.12
     "@nestjs/config": 2.2.0
