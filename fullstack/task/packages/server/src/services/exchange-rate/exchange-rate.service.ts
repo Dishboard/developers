@@ -36,7 +36,7 @@ export class ExchangeRateService {
                 order: { createdAt: 'DESC' },
                 take: 1
             });
-            this.logger.log('latestRates ----------------', latestRates[0].createdAt)
+
             const latestRateEntity = latestRates.length > 0 ? latestRates[0] : null;
 
             if (latestRateEntity) {
