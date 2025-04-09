@@ -1,13 +1,13 @@
 import { Query, Resolver } from '@nestjs/graphql';
 import { ExchangeRateService } from './exchange-rate.service';
+import { ExchangeRateResponse } from './dto/exchange-rate.dto';
 
 @Resolver()
 export class ExchangeRateResolver {
-    constructor(private readonly exchangeRateService: ExchangeRateService) {}
+    constructor(private readonly exchangeRateService: ExchangeRateService) { }
 
-    // TODO: Implement a GraphQL Query that returns the exchange rates
-    @Query(() => String)
-    async exchangeRates(): Promise<string> {
-        return 'Hello';
+    @Query(() => ExchangeRateResponse)
+    async exchangeRates(): Promise<ExchangeRateResponse> {
+        return this.exchangeRateService.getExchangeRates();
     }
 }

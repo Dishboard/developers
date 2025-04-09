@@ -1,8 +1,14 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { Observable, throwError, timer } from 'rxjs';
+import { catchError, mergeMap, retry, retryWhen } from 'rxjs/operators';
+
+const RETRY_CONFIG = {
+  maxRetries: 3,
+  scalingDuration: 700,
+  excludedStatusCodes: [400, 401, 403, 404]
+};
 
 @Injectable()
 export class CNBApiServiceClient {
@@ -15,6 +21,25 @@ export class CNBApiServiceClient {
   get<T>(url: string, config?: AxiosRequestConfig): Observable<AxiosResponse<T>> {
     return this.httpService.get<T>(url, config)
       .pipe(
+        retryWhen(errors =>
+          errors.pipe(
+            mergeMap((error, i) => {
+              const retryAttempt = i + 1;
+
+              if (
+                retryAttempt > RETRY_CONFIG.maxRetries ||
+                (error.response && RETRY_CONFIG.excludedStatusCodes.includes(error.response.status))
+              ) {
+                return throwError(() => error);
+              }
+
+              this.logger.warn(`Retrying API call (attempt ${retryAttempt}/${RETRY_CONFIG.maxRetries}) after error: ${error.message}`);
+
+              const delay = RETRY_CONFIG.scalingDuration * Math.pow(2, retryAttempt - 1);
+              return timer(delay);
+            })
+          )
+        ),
         catchError(error => this.handleError(error))
       );
   }
@@ -50,6 +75,7 @@ export class CNBApiServiceClient {
   }
 
   private handleError(error: AxiosError): Observable<never> {
+    this.logger.error(`Final API error after all retries: ${error.message}`);
     return throwError(() => error);
   }
 }
