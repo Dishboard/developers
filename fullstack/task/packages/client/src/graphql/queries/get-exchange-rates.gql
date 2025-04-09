@@ -1,0 +1,10 @@
+query GetExchangeRates {
+    exchangeRates {
+        country
+        currency
+        currencyCode
+        amount
+        rate
+        createdAtUtc
+    }
+}

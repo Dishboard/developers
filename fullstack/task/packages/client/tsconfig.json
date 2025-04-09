@@ -16,7 +16,8 @@
         "noEmit": true,
         "jsx": "react-jsx",
 
-        "baseUrl": "./"
+        "baseUrl": "./",
+        "types": ["jest", "@testing-library/jest-dom"]
     },
     "include": ["src"],
     "references": [{ "path": "./tsconfig.node.json" }]

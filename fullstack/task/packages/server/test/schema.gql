@@ -1,0 +1,29 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type ExchangeRate {
+  amount: Int!
+  country: String!
+  createdAtUtc: DateTime!
+  currency: String!
+  currencyCode: String!
+  deleteDateUtc: DateTime
+  id: ID!
+  rate: Float!
+  updatedAtUtc: DateTime
+  version: Int!
+}
+
+type Mutation {
+  insertExchangeRates: [ExchangeRate!]!
+}
+
+type Query {
+  exchangeRates: [ExchangeRate!]
+}
