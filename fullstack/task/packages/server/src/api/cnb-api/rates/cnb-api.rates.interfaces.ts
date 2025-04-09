@@ -10,4 +10,5 @@ export interface CNBExchangeRate {
 
 export interface CNBExchangeRateResponse {
   rates: Array<CNBExchangeRate>;
+  lastUpdated: string;
 }
