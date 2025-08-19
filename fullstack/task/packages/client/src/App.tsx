@@ -1,5 +1,7 @@
+import { ExchangeRatesPage } from './pages/exchange-rates-page';
+
 function App() {
-    return <p>TODO</p>;
+  return <ExchangeRatesPage />;
 }
 
 export default App;
