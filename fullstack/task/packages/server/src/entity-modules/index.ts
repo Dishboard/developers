@@ -1,3 +1,3 @@
-import { ExampleModule } from './example/example.module';
+// import { ExampleModule } from './example/example.module';
 
-export const modules = [ExampleModule];
+export const modules = []; // ExampleModule disabled for demo without database

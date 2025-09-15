@@ -24,7 +24,7 @@
             "executor": "nx:run-commands",
             "options": {
                 "cwd": "packages/server",
-                "command": "yarn nest start --debug 0.0.0.0 --watch"
+                "command": "cross-env NODE_ENV=development yarn nest start --debug 0.0.0.0 --watch"
             }
         },
         "db-create": {
@@ -32,6 +32,20 @@
             "options": {
                 "cwd": "packages/server",
                 "command": "sh ./scripts/db-create.sh"
+            }
+        },
+        "db-create:windows": {
+            "executor": "nx:run-commands",
+            "options": {
+                "cwd": "packages/server",
+                "command": "scripts\\db-create.bat"
+            }
+        },
+        "db-create:powershell": {
+            "executor": "nx:run-commands",
+            "options": {
+                "cwd": "packages/server",
+                "command": "powershell -ExecutionPolicy Bypass -File scripts\\db-create.ps1"
             }
         },
         "migration": {
