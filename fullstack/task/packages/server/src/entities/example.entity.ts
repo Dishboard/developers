@@ -18,6 +18,4 @@ export class Example extends EntityWithMeta {
     @Field(() => String)
     @Column({ ...VAR_CHAR })
     public value!: string;
-
-    /* Relations */
 }

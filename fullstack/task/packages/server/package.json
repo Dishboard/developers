@@ -6,7 +6,12 @@
     "license": "UNLICENSED",
     "scripts": {
         "build": "nest build",
-        "serve": "node dist/main"
+        "serve": "node dist/main",
+        "start": "cross-env NODE_ENV=development nest start --debug 0.0.0.0 --watch",
+        "start:prod": "node dist/main",
+        "start:windows": "cross-env NODE_ENV=development nest start --debug 0.0.0.0 --watch",
+        "db-create": "powershell -ExecutionPolicy Bypass -File scripts/db-create.ps1",
+        "migration": "typeorm-ts-node-commonjs migration:run -d ./src/config/typeorm/data-source.ts"
     },
     "dependencies": {
         "@nestjs/apollo": "10.1.3",
@@ -62,6 +67,7 @@
         "@types/passport-jwt": "3.0.8",
         "@types/supertest": "2.0.11",
         "@types/ws": "8.5.4",
+        "cross-env": "^7.0.3",
         "eslint-import-resolver-typescript": "3.5.3",
         "eslint-plugin-import": "2.27.5",
         "jest": "28.1.3",
