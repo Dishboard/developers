@@ -9,7 +9,7 @@
         "start": {
             "executor": "nx:run-commands",
             "options": {
-                "command": "yarn vite",
+                "command": "yarn vite --host 0.0.0.0",
                 "cwd": "packages/client"
             }
         },
