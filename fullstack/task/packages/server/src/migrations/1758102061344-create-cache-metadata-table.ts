@@ -4,8 +4,8 @@ export class CreateCacheMetadataTable1758102061344 implements MigrationInterface
     public async up(queryRunner: QueryRunner): Promise<void> {
         await queryRunner.query(`
             CREATE TABLE cache_metadata (
-                cache_key VARCHAR(50) PRIMARY KEY,
-                last_fetched_at TIMESTAMPTZ NOT NULL
+                "cacheKey" VARCHAR(50) PRIMARY KEY,
+                "lastFetchedAt" TIMESTAMPTZ NOT NULL
             )
         `);
     }

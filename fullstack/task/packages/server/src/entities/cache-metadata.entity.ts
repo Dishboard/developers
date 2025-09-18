@@ -7,10 +7,10 @@ import { Column, Entity, PrimaryColumn } from 'typeorm';
 export class CacheMetadata {
     @IsString()
     @Field(() => String)
-    @PrimaryColumn({ type: 'varchar', length: 50, name: 'cache_key' })
+    @PrimaryColumn({ type: 'varchar', length: 50 })
     public cacheKey!: string;
 
     @Field(() => Date)
-    @Column({ type: 'timestamptz', name: 'last_fetched_at' })
+    @Column({ type: 'timestamptz' })
     public lastFetchedAt!: Date;
 }

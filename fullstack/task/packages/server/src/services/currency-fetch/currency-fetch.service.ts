@@ -145,7 +145,7 @@ export class CurrencyFetchService {
                     cacheKey: this.CACHE_KEY,
                     lastFetchedAt: new Date(),
                 })
-                .orUpdate(['last_fetched_at'], ['cache_key'])
+                .orUpdate(['lastFetchedAt'], ['cacheKey'])
                 .execute();
 
             await queryRunner.commitTransaction();
