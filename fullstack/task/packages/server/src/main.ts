@@ -7,6 +7,7 @@ import { AppModule } from './app.module';
 async function bootstrap() {
     const app = await NestFactory.create<NestApplication>(AppModule);
 
+    app.enableCors();
     app.useGlobalPipes(new ValidationPipe({ whitelist: false, transform: false }));
 
     useContainer(app.select(AppModule), { fallbackOnErrors: true });

@@ -42,16 +42,16 @@
             },
             "configurations": {
                 "run": {
-                    "command": "yarn typeorm-ts-node-commonjs migration:run -d ./src/config/typeorm/data-source.ts"
+                    "command": "yarn typeorm-ts-node-commonjs migration:run --dataSource ./src/config/typeorm/data-source.ts"
                 },
                 "revert": {
-                    "command": "yarn typeorm-ts-node-commonjs migration:revert -d ./src/config/typeorm/data-source.ts"
+                    "command": "yarn typeorm-ts-node-commonjs migration:revert --dataSource ./src/config/typeorm/data-source.ts"
                 },
                 "generate": {
-                    "command": "yarn typeorm-ts-node-commonjs migration:generate -d ./src/config/typeorm/data-source.ts ./src/migrations/{args.name}"
+                    "command": "yarn typeorm-ts-node-commonjs migration:generate --dataSource ./src/config/typeorm/data-source.ts ./src/migrations/{args.name}"
                 },
                 "create": {
-                    "command": "yarn typeorm-ts-node-commonjs migration:create -d ./src/config/typeorm/data-source.ts ./src/migrations/{args.name}"
+                    "command": "yarn typeorm-ts-node-commonjs migration:create ./src/migrations/{args.name}"
                 }
             }
         }
