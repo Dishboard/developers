@@ -1,5 +1,7 @@
+import RatesTable from './components/RatesTable/RatesTable';
+
 function App() {
-    return <p>TODO</p>;
+    return <RatesTable />;
 }
 
 export default App;

@@ -41,6 +41,6 @@ First, generate the migration. Make sure to use a descriptive name, like in a co
 yarn server migration -c generate --name migration-name
 ```
 
-This will create a file describing all the changes to the database, s.t. it can be replicated or reverted easily. 
+This will create a file describing all the changes to the database, s.t. it can be replicated or reverted easily.
 
 All pending migrations are ran automatically when the server starts.
