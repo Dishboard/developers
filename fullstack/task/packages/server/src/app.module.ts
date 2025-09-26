@@ -5,6 +5,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { graphqlConfig, typeormConfig } from './config';
 import { modules } from './entity-modules';
 import { ExchangeRateModule } from './services/exchange-rate/exchange-rate.module';
+import { FetchRateModule } from './services/fetch-rate/fetch-rate.module';
 
 @Module({
     imports: [
@@ -14,6 +15,7 @@ import { ExchangeRateModule } from './services/exchange-rate/exchange-rate.modul
         TypeOrmModule.forRoot(typeormConfig),
         GraphQLModule.forRoot(graphqlConfig),
         ExchangeRateModule,
+        FetchRateModule,
         ...modules,
     ],
     controllers: [],
