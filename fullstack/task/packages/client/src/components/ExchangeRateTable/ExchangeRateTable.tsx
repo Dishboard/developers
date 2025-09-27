@@ -13,7 +13,6 @@ const ExchangeRateTable = () => {
         <div className="table-card">
             <div className="table-header">
                 <h2>Exchange Rates</h2>
-                <p className="sub">Latest rates fetched from CNB</p>
                 <LastFetched
                     fetchedAt={data?.exchangeRates[0].fetchedAt}
                     className="last_fetched"

@@ -5,9 +5,9 @@ const TableHeader = () => {
         <thead className="thead">
             <tr>
                 <th>Country</th>
+                <th>Amount</th>
                 <th>Currency</th>
                 <th>Code</th>
-                <th>Amount</th>
                 <th>Rate</th>
             </tr>
         </thead>
