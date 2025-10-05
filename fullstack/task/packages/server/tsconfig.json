@@ -3,7 +3,9 @@
     "compilerOptions": {
         "noEmit": false,
         "outDir": "./dist",
-        "baseUrl": "./"
+        "baseUrl": "./",
+        "skipLibCheck": true,
+        "types": ["node"]
     },
     "include": ["src"]
 }
