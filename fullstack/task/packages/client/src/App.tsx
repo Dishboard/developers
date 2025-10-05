@@ -1,5 +1,8 @@
+import React from 'react';
+import ExchangeRatesTable from './components/ExchangeRatesTable';
+
 function App() {
-    return <p>TODO</p>;
+    return <ExchangeRatesTable />;
 }
 
 export default App;

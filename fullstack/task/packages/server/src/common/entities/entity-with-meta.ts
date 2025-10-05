@@ -34,6 +34,5 @@ export const omittedEntityMetaColumns: (keyof EntityWithMeta)[] = [
     'version',
     'updatedAtUtc',
     'createdAtUtc',
-    'deleteDateUtc',
-    'deleteDateUtc',
+    'deleteDateUtc'
 ];
